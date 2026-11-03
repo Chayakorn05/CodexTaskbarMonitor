@@ -1,0 +1,103 @@
+<Window x:Class="CodexTaskbarMonitor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Codex Monitor"
+        Width="400"
+        Height="330"
+        MinWidth="360"
+        MinHeight="300"
+        WindowStartupLocation="CenterScreen"
+        Background="#15171C"
+        Foreground="White">
+
+    <Window.Resources>
+        <Style TargetType="ProgressBar">
+            <Setter Property="Height"
+                    Value="8"/>
+            <Setter Property="Maximum"
+                    Value="100"/>
+            <Setter Property="Foreground"
+                    Value="#10B981"/>
+            <Setter Property="Background"
+                    Value="#353A43"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="24">
+        <StackPanel>
+
+            <TextBlock Text="Codex Monitor"
+                       FontSize="23"
+                       FontWeight="Bold"/>
+
+            <TextBlock Text="DEMO — ยังไม่เชื่อมข้อมูลจริง"
+                       Foreground="#FBBF24"
+                       FontSize="12"
+                       Margin="0,4,0,25"/>
+            <TextBlock x:Name="ConnectionStatus"
+                       Text="กำลังเชื่อมต่อ Codex..."
+                       Foreground="#FBBF24"
+                       FontSize="12"
+                       Margin="0,4,0,25"/>
+
+            <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="5 ชั่วโมง"
+                           FontSize="15"/>
+
+                <TextBlock x:Name="FiveHourText"
+                           Grid.Column="1"
+                           Text="18%"
+                           FontSize="19"
+                           FontWeight="Bold"/>
+            </Grid>
+
+            <ProgressBar x:Name="FiveHourBar"
+                         Value="18"/>
+
+            <TextBlock x:Name="FiveHourReset"
+                       Text="ข้อมูลตัวอย่าง"
+                       FontSize="11"
+                       Foreground="#9CA3AF"
+                       Margin="0,7,0,25"/>
+
+            <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="7 วัน"
+                           FontSize="15"/>
+
+                <TextBlock x:Name="WeeklyText"
+                           Grid.Column="1"
+                           Text="87%"
+                           FontSize="19"
+                           FontWeight="Bold"/>
+            </Grid>
+
+            <ProgressBar x:Name="WeeklyBar"
+                         Value="87"/>
+
+            <TextBlock x:Name="WeeklyReset"
+                       Text="ข้อมูลตัวอย่าง"
+                       FontSize="11"
+                       Foreground="#9CA3AF"
+                       Margin="0,7,0,20"/>
+
+            <Button Content="Refresh (Demo)"
+                    Height="34"
+                    Click="RefreshButton_Click"
+                    Background="#303640"
+                    Foreground="White"
+                    BorderThickness="0"
+                    Cursor="Hand"/>
+
+        </StackPanel>
+    </Grid>
+</Window>

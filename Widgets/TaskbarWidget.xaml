@@ -1,0 +1,72 @@
+
+<UserControl x:Class="CodexTaskbarMonitor.Widgets.TaskbarWidget"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Width="292"
+    Height="42"
+    Cursor="Hand">
+
+    
+<Border BorderBrush="Transparent"
+        BorderThickness="0"
+        Padding="12,0">
+
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="55"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="80"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Ellipse Grid.Column="0"
+                     Width="8" Height="8"
+                     Fill="#A3ACBA"
+                     HorizontalAlignment="Left"
+                     VerticalAlignment="Center"/>
+
+            <TextBlock Grid.Column="1"
+                       Text="Codex"
+                       Foreground="#E5E7EB"
+                       FontSize="12"
+                       FontWeight="SemiBold"
+                       VerticalAlignment="Center"/>
+
+            <Border Grid.Column="2"
+                    Background="#48505C"
+                    Width="1" Height="18"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"/>
+
+            <StackPanel Grid.Column="3"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center">
+                <TextBlock Text="5h "
+                           Foreground="#A3ACBA"
+                           FontSize="12"/>
+
+                <TextBlock x:Name="FiveHourText"
+                           Text="--%"
+                           Foreground="White"
+                           FontSize="12"
+                           FontWeight="SemiBold"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="4"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center">
+                <TextBlock Text="7d "
+                           Foreground="#A3ACBA"
+                           FontSize="12"/>
+
+                <TextBlock x:Name="WeeklyText"
+                           Text="--%"
+                           Foreground="White"
+                           FontSize="12"
+                           FontWeight="SemiBold"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

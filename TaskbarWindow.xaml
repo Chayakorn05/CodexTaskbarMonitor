@@ -1,0 +1,23 @@
+
+<Window x:Class="CodexTaskbarMonitor.TaskbarWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:widgets="clr-namespace:CodexTaskbarMonitor.Widgets"
+
+    Title="Codex Taskbar Monitor"
+    Width="292"
+    Height="42"
+
+    WindowStyle="None"
+    ResizeMode="NoResize"
+    AllowsTransparency="True"
+    Background="Transparent"
+    ShowInTaskbar="False"
+    Topmost="True"
+    WindowStartupLocation="Manual">
+
+    <widgets:TaskbarWidget
+        x:Name="WidgetView"
+        MouseLeftButtonUp="Widget_Click"/>
+
+</Window>

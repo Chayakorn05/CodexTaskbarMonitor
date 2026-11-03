@@ -1,0 +1,29 @@
+
+# .NET Build
+bin/
+obj/
+publish/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+
+# User settings
+*.user
+*.suo
+
+# Local configuration and credentials
+.env
+.env.*
+*.secret
+*.secrets
+auth.json
+
+# Logs
+*.log
+logs/
+
+# OS
+Thumbs.db
+.DS_Store
