@@ -14,7 +14,8 @@
   <ItemGroup>
     <Content Include="Assets\CodexTaskbarMonitor.ico"
             CopyToOutputDirectory="PreserveNewest"
-            CopyToPublishDirectory="Always" />
+            CopyToPublishDirectory="Always"
+            ExcludeFromSingleFile="true" />
   </ItemGroup>
 
 </Project>
