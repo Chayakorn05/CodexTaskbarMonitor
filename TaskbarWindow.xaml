@@ -13,6 +13,7 @@
     AllowsTransparency="True"
     Background="Transparent"
     ShowInTaskbar="False"
+    ShowActivated="False"
     Topmost="True"
     WindowStartupLocation="Manual">
 

@@ -8,8 +8,11 @@ using CodexTaskbarMonitor.Models;
 
 namespace CodexTaskbarMonitor.Services;
 
-public class CodexUsageService
+public class CodexUsageService : IUsageProvider
 {
+    public string Id => ProviderIds.Codex;
+    public string DisplayName => "Codex";
+
     public async Task<UsageData> GetUsageAsync()
     {
         using var timeout = new CancellationTokenSource(
@@ -75,7 +78,7 @@ public class CodexUsageService
                     {
                         name = "codex_taskbar_monitor",
                         title = "Codex Taskbar Monitor",
-                        version = "0.1.0"
+                        version = "1.0.0"
                     }
                 }
             });
@@ -96,8 +99,29 @@ public class CodexUsageService
             var result = await WaitForResponseAsync(2);
             var limits = result.GetProperty("rateLimits");
 
-            var primary = limits.GetProperty("primary");
-            var secondary = limits.GetProperty("secondary");
+            string? planType =
+                limits.TryGetProperty("planType", out var planProp)
+                && planProp.ValueKind == JsonValueKind.String
+                    ? planProp.GetString()
+                    : null;
+
+            bool hasPrimary =
+                limits.TryGetProperty("primary", out var primary)
+                && primary.ValueKind == JsonValueKind.Object;
+
+            bool hasSecondary =
+                limits.TryGetProperty("secondary", out var secondary)
+                && secondary.ValueKind == JsonValueKind.Object;
+
+            if (!hasPrimary || !hasSecondary)
+            {
+                if (string.Equals(planType, "free", StringComparison.OrdinalIgnoreCase))
+                    throw new Exception(
+                        "แผน free ของ Codex มีเฉพาะโควตารอบ 30 วัน (ไม่มีรอบ 5 ชม. / 7 วัน)");
+
+                throw new Exception(
+                    "บัญชี Codex ไม่มีข้อมูลโควตารอบ 5 ชม. / 7 วัน");
+            }
 
             int primaryMinutes =
                 primary.GetProperty("windowDurationMins").GetInt32();
@@ -107,7 +131,7 @@ public class CodexUsageService
 
             if (primaryMinutes != 300 || secondaryMinutes != 10080)
                 throw new Exception(
-                    "Unexpected Codex rate-limit windows.");
+                    $"รอบโควตาของ Codex ไม่ตรงกับ 5 ชม. / 7 วัน ({primaryMinutes} / {secondaryMinutes} นาที)");
 
             int fiveHour = Math.Clamp(
                 100 - primary.GetProperty("usedPercent").GetInt32(),

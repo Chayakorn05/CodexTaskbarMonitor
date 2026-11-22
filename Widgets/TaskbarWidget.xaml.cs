@@ -1,7 +1,5 @@
-
-using CodexTaskbarMonitor.Models;
-using System.Windows.Controls;
-using System.Windows.Media;
+using System.Windows;
+using CodexTaskbarMonitor.Services;
 
 namespace CodexTaskbarMonitor.Widgets;
 
@@ -12,38 +10,36 @@ public partial class TaskbarWidget : System.Windows.Controls.UserControl
         InitializeComponent();
     }
 
-    public void UpdateUsage(UsageData usage)
+    /// <summary>วาดใหม่ตามค่าตั้งค่าและข้อมูลล่าสุดใน monitor</summary>
+    public void Render(UsageMonitor monitor)
     {
-        FiveHourText.Text = $"{usage.FiveHourRemaining}%";
-        WeeklyText.Text = $"{usage.WeeklyRemaining}%";
+        // ปรับ opacity เฉพาะเนื้อหาด้านใน เพื่อให้พื้นหลัง #01000000 ยังรับคลิกได้เต็มพื้นที่
+        ContentPanel.Opacity = monitor.Settings.WidgetOpacity;
 
-        FiveHourText.Foreground =
-            GetColor(usage.FiveHourRemaining);
-
-        WeeklyText.Foreground =
-            GetColor(usage.WeeklyRemaining);
+        Apply(CodexRow, monitor, ProviderIds.Codex);
+        Apply(ClaudeRow, monitor, ProviderIds.Claude);
     }
 
-    public void ShowUnavailable()
+    private static void Apply(
+        ProviderRow row,
+        UsageMonitor monitor,
+        string providerId)
     {
-        FiveHourText.Text = "--%";
-        WeeklyText.Text = "--%";
+        bool enabled = monitor.IsEnabled(providerId);
 
-        FiveHourText.Foreground =
-            System.Windows.Media.Brushes.Gray;
+        row.Visibility = enabled
+            ? Visibility.Visible
+            : Visibility.Collapsed;
 
-        WeeklyText.Foreground =
-            System.Windows.Media.Brushes.Gray;
-    }
+        if (!enabled)
+            return;
 
-    private static System.Windows.Media.Brush GetColor(int remaining)
-    {
-        if (remaining <= 20)
-            return System.Windows.Media.Brushes.OrangeRed;
+        var snapshot = monitor.GetSnapshot(providerId);
 
-        if (remaining <= 50)
-            return System.Windows.Media.Brushes.Gold;
-
-        return System.Windows.Media.Brushes.LightGreen;
+        if (snapshot?.Data is { } data)
+            row.UpdateUsage(data);
+        else if (snapshot != null)
+            row.ShowUnavailable(snapshot.Error);
+        // ยังไม่มี snapshot = รอบแรกยังไม่เสร็จ คงค่า --% ไว้
     }
 }

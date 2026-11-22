@@ -1,0 +1,170 @@
+<Window x:Class="CodexTaskbarMonitor.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Settings — Usage Monitor"
+        Width="420"
+        SizeToContent="Height"
+        ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen"
+        Background="#15171C"
+        Foreground="White">
+
+    <StackPanel Margin="20,18,20,20">
+
+        <TextBlock Text="ตั้งค่า"
+                   FontSize="22"
+                   FontWeight="Bold"
+                   Margin="0,0,0,14"/>
+
+        <Border Background="#1C1F26"
+                BorderBrush="#2A2F3A"
+                BorderThickness="1"
+                CornerRadius="10"
+                Padding="16"
+                Margin="0,0,0,14">
+            <StackPanel>
+
+                <!-- ความถี่การอัปเดต -->
+                <TextBlock Text="ความถี่การอัปเดตอัตโนมัติ"
+                           Foreground="White"
+                           FontSize="13.5"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,8"/>
+
+                <UniformGrid Columns="4"
+                             Margin="0,0,0,18">
+                    <Button x:Name="Interval1Button"
+                            Content="1 นาที"
+                            Tag="1"
+                            Height="32"
+                            Margin="0,0,6,0"
+                            BorderThickness="1"
+                            Cursor="Hand"
+                            Click="IntervalButton_Click"/>
+
+                    <Button x:Name="Interval2Button"
+                            Content="2 นาที"
+                            Tag="2"
+                            Height="32"
+                            Margin="0,0,6,0"
+                            BorderThickness="1"
+                            Cursor="Hand"
+                            Click="IntervalButton_Click"/>
+
+                    <Button x:Name="Interval5Button"
+                            Content="5 นาที"
+                            Tag="5"
+                            Height="32"
+                            Margin="0,0,6,0"
+                            BorderThickness="1"
+                            Cursor="Hand"
+                            Click="IntervalButton_Click"/>
+
+                    <Button x:Name="Interval10Button"
+                            Content="10 นาที"
+                            Tag="10"
+                            Height="32"
+                            BorderThickness="1"
+                            Cursor="Hand"
+                            Click="IntervalButton_Click"/>
+                </UniformGrid>
+
+                <!-- ความโปร่งใส Widget -->
+                <Grid Margin="0,0,0,6">
+                    <TextBlock Text="ความโปร่งใสของ Widget"
+                               Foreground="White"
+                               FontSize="13.5"
+                               FontWeight="SemiBold"/>
+                    <TextBlock x:Name="OpacityValueText"
+                               Text="100%"
+                               Foreground="#7DD3FC"
+                               FontSize="13.5"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Right"/>
+                </Grid>
+
+                <Slider x:Name="OpacitySlider"
+                        Minimum="30"
+                        Maximum="100"
+                        Value="100"
+                        TickFrequency="5"
+                        SmallChange="5"
+                        LargeChange="10"
+                        IsSnapToTickEnabled="True"
+                        ValueChanged="OpacitySlider_ValueChanged"
+                        PreviewMouseLeftButtonDown="OpacitySlider_PreviewMouseLeftButtonDown"
+                        PreviewMouseLeftButtonUp="OpacitySlider_PreviewMouseLeftButtonUp"
+                        LostMouseCapture="OpacitySlider_LostMouseCapture"/>
+
+                <Grid Margin="0,2,0,18">
+                    <TextBlock Text="30%"
+                               Foreground="#9CA3AF"
+                               FontSize="11"/>
+                    <TextBlock Text="100%"
+                               Foreground="#9CA3AF"
+                               FontSize="11"
+                               HorizontalAlignment="Right"/>
+                </Grid>
+
+                <Border Height="1"
+                        Background="#2A2F3A"
+                        Margin="0,0,0,16"/>
+
+                <!-- แจ้งเตือนเมื่อต่ำกว่า 10% -->
+                <CheckBox x:Name="NotifyCheck"
+                          Content="แจ้งเตือนเมื่อโควตาต่ำกว่า 10%"
+                          Foreground="White"
+                          FontSize="13.5"
+                          Click="NotifyCheck_Click"/>
+
+                <TextBlock Text="แจ้งผ่าน Windows notification 1 ครั้งต่อรอบ เมื่อ 5 ชั่วโมง หรือ 7 วัน เหลือน้อยกว่า 10%"
+                           Foreground="#9CA3AF"
+                           FontSize="11"
+                           TextWrapping="Wrap"
+                           Margin="22,4,0,14"/>
+
+                <!-- เปิดพร้อม Windows -->
+                <CheckBox x:Name="StartupCheck"
+                          Content="เปิดโปรแกรมอัตโนมัติพร้อม Windows"
+                          Foreground="White"
+                          FontSize="13.5"
+                          Click="StartupCheck_Click"/>
+
+                <TextBlock x:Name="StartupErrorText"
+                           Foreground="#FCA5A5"
+                           FontSize="11"
+                           TextWrapping="Wrap"
+                           Margin="22,4,0,0"
+                           Visibility="Collapsed"/>
+
+            </StackPanel>
+        </Border>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0"
+                       Text="บันทึกอัตโนมัติใน %LOCALAPPDATA%\CodexTaskbarMonitor"
+                       Foreground="#6B7280"
+                       FontSize="10.5"
+                       TextWrapping="Wrap"
+                       VerticalAlignment="Center"
+                       Margin="0,0,12,0"/>
+
+            <Button Grid.Column="1"
+                    Content="ปิด"
+                    Width="84"
+                    Height="34"
+                    IsCancel="True"
+                    Background="#303640"
+                    Foreground="White"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Click="CloseButton_Click"/>
+        </Grid>
+
+    </StackPanel>
+</Window>
