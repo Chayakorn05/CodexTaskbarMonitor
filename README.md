@@ -47,8 +47,9 @@ Windows Taskbar widget (C# / WPF / .NET 10) สำหรับแสดงโค
 
 ### หมายเหตุเรื่อง Claude Token
 - OAuth token ใน `.credentials.json` มีอายุประมาณ **8 ชั่วโมง**
-- โปรแกรมนี้จะ **ไม่รีเฟรชหรือเขียนทับไฟล์** ของ Claude Code เพื่อป้องกันปัญหาล็อกเอาต์
-- เมื่อ token หมดอายุ (แถว Claude ขึ้น `--%`) ให้รันคำสั่งต่อไปนี้ใน Terminal แยก แล้วกด **Refresh**:
+- โปรแกรมนี้จะ **ไม่เขียนทับไฟล์ `.credentials.json` เอง** เพื่อป้องกันปัญหาล็อกเอาต์
+- เมื่อ token หมดอายุ โปรแกรมจะเรียก Claude Code CLI (`claude --safe-mode --no-session-persistence --effort low -p "hi"`) ให้อัตโนมัติเพื่อให้ตัว Claude CLI เป็นผู้รีเฟรช token แทน (จำกัดไม่เกิน 1 ครั้งต่อ 15 นาทีกรณีล้มเหลว และกำหนดตำแหน่ง CLI เองได้ด้วย `CLAUDE_CLI_PATH`)
+- หากรีเฟรชอัตโนมัติไม่สำเร็จ สามารถรันคำสั่งนี้ใน Terminal แยกแล้วกด **Refresh**:
   ```powershell
   claude -p "hi"
   ```

@@ -9,9 +9,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>CodexTaskbarMonitor</AssemblyName>
     <Product>Codex Taskbar Monitor</Product>
-    <Version>1.1.0</Version>
-    <AssemblyVersion>1.1.0.0</AssemblyVersion>
-    <FileVersion>1.1.0.0</FileVersion>
+    <Version>1.1.1</Version>
+    <AssemblyVersion>1.1.1.0</AssemblyVersion>
+    <FileVersion>1.1.1.0</FileVersion>
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationIcon>Assets\CodexTaskbarMonitor.ico</ApplicationIcon>
   </PropertyGroup>

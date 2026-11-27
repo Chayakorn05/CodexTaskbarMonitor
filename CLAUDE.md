@@ -11,10 +11,10 @@ The user writes in Thai. Reply in Thai unless asked otherwise.
   and work (right-click menu, tray menu, details window stay in sync; settings persist).
 - The Claude usage call works against the real API (2026-11-06): the widget and details window
   matched the raw `five_hour` / `seven_day` response, including reset times in local time.
-- **Known limitation:** the token in `.credentials.json` lasts about 8 hours. Using only the Claude
-  Desktop app did not refresh it, and neither did the first `claude` run the user reported. It
-  refreshed right after the user ran `claude -p "hi"` in a separate terminal. Once it expires the
-  row shows `--%` with a tooltip until `claude -p "hi"` runs again in a separate terminal.
+- **Claude token refresh:** the token in `.credentials.json` lasts about 8 hours. On expiry or
+  HTTP 401, `ClaudeUsageService` now auto-refreshes by invoking the user's `claude` CLI
+  (`--safe-mode --no-session-persistence --effort low -p "hi"`, 15-minute cooldown)
+  so Claude Code itself updates `.credentials.json` safely without the app ever writing the file.
 
 ## Architecture
 - `Services/UsageMonitor.cs` - single source of truth: settings, latest snapshot per provider,
@@ -27,8 +27,9 @@ The user writes in Thai. Reply in Thai unless asked otherwise.
   (or `$CLAUDE_CONFIG_DIR`), then `GET https://api.anthropic.com/api/oauth/usage` with header
   `anthropic-beta: oauth-2025-04-20`. Fields: `five_hour` / `seven_day` with `utilization`
   (percent used) and `resets_at`. **Unofficial endpoint, may change.**
-  It only reads the token. It must never refresh or write the file (could log the user out of
-  Claude Code) and must never log or display the token.
+  It never writes `.credentials.json` itself and never logs or displays the token; on expiry/401
+  it invokes `claude` CLI (`$CLAUDE_CLI_PATH`, PATH, or `~/.local/bin/claude.exe`) with a 15-min
+  cooldown so Claude Code refreshes the credentials file itself.
 - `Services/AntigravityUsageService.cs` - runs `agy -p "/usage" --output-format json` (Antigravity CLI,
   found via `$ANTIGRAVITY_CLI_PATH`, PATH, then `%LOCALAPPDATA%\Microsoft\WinGet\Links\agy.exe`) and reads
   the **Gemini Models** group: buckets with `window` `5h` / `weekly`, `remaining_fraction` (0-1),
