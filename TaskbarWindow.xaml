@@ -5,7 +5,7 @@
     xmlns:widgets="clr-namespace:CodexTaskbarMonitor.Widgets"
 
     Title="Codex Taskbar Monitor"
-    Width="292"
+    Width="308"
     Height="42"
 
     WindowStyle="None"

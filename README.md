@@ -1,6 +1,6 @@
 # Codex Taskbar Monitor
 
-Windows Taskbar widget (C# / WPF / .NET 10) สำหรับแสดงโควตาคงเหลือ (%) แบบ **5 ชั่วโมง** และ **7 วัน** ของ **Claude** และ **Codex** แบบเรียลไทม์บน Taskbar พร้อม System Tray, หน้าต่างรายละเอียด (Details) และหน้าต่างตั้งค่า (Settings)
+Windows Taskbar widget (C# / WPF / .NET 10) สำหรับแสดงโควตาคงเหลือ (%) แบบ **5 ชั่วโมง** และ **7 วัน** ของ **Claude**, **Codex** และ **Antigravity** แบบเรียลไทม์บน Taskbar พร้อม System Tray, หน้าต่างรายละเอียด (Details) และหน้าต่างตั้งค่า (Settings)
 
 ---
 
@@ -51,6 +51,20 @@ Windows Taskbar widget (C# / WPF / .NET 10) สำหรับแสดงโค
   ```powershell
   claude -p "hi"
   ```
+
+### หมายเหตุเรื่อง Antigravity
+- โปรแกรมดึงโควตา **กลุ่ม Gemini Models** (5 ชั่วโมง / 7 วัน) ผ่าน Antigravity CLI ด้วยคำสั่ง:
+  ```powershell
+  agy -p "/usage" --output-format json
+  ```
+  คำสั่ง `/usage` ทำงานในเครื่อง ไม่ส่งข้อความให้โมเดล จึงไม่กินโควตา ถ้าผลลัพธ์บอกว่ามีการใช้ token โปรแกรมจะหยุดดึงข้อมูล Antigravity จนกว่าจะเปิดโปรแกรมใหม่
+- ต้องติดตั้ง Antigravity CLI และ login ไว้ก่อน:
+  ```powershell
+  winget install --id Google.AntigravityCLI
+  ```
+  ถ้าติดตั้งไว้ที่อื่น กำหนดตำแหน่งไฟล์ได้ด้วย environment variable `ANTIGRAVITY_CLI_PATH`
+- กลุ่ม Claude and GPT models ของ Antigravity ยังไม่แสดงในโปรแกรม
+- เปิดครบทั้ง 3 ตัว Widget จะขยายเป็น 2 คอลัมน์อัตโนมัติ
 
 ### ตำแหน่งไฟล์ตั้งค่า
 ค่าตั้งค่าทั้งหมดบันทึกอัตโนมัติในรูปแบบ JSON ที่:

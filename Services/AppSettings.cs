@@ -17,13 +17,17 @@ public class AppSettings
 
     public bool ShowCodex { get; set; } = true;
     public bool ShowClaude { get; set; } = true;
+    public bool ShowAntigravity { get; set; } = false;
     public int RefreshIntervalMinutes { get; set; } = 5;
     public double WidgetOpacity { get; set; } = 1.0;
     public bool StartWithWindows { get; set; } = false;
     public bool NotifyBelowTenPercent { get; set; } = true;
 
     [JsonIgnore]
-    public int EnabledCount => (ShowCodex ? 1 : 0) + (ShowClaude ? 1 : 0);
+    public int EnabledCount =>
+        (ShowCodex ? 1 : 0) +
+        (ShowClaude ? 1 : 0) +
+        (ShowAntigravity ? 1 : 0);
 
     public static int NormalizeRefreshInterval(int minutes) =>
         Array.IndexOf(AllowedRefreshIntervals, minutes) >= 0 ? minutes : 5;
@@ -37,6 +41,7 @@ public class AppSettings
     {
         ProviderIds.Codex => ShowCodex,
         ProviderIds.Claude => ShowClaude,
+        ProviderIds.Antigravity => ShowAntigravity,
         _ => false
     };
 
@@ -46,6 +51,7 @@ public class AppSettings
         {
             case ProviderIds.Codex: ShowCodex = enabled; break;
             case ProviderIds.Claude: ShowClaude = enabled; break;
+            case ProviderIds.Antigravity: ShowAntigravity = enabled; break;
         }
     }
 

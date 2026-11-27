@@ -5,9 +5,9 @@
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="16"/>
-            <ColumnDefinition Width="55"/>
+            <ColumnDefinition Width="74"/>
             <ColumnDefinition Width="12"/>
-            <ColumnDefinition Width="80"/>
+            <ColumnDefinition Width="82"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 

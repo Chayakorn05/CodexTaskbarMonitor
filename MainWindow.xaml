@@ -71,6 +71,11 @@
                                       Title="Claude"
                                       Accent="#D97757"
                                       Margin="0,0,0,12"/>
+
+                <widgets:ProviderCard x:Name="AntigravityCard"
+                                      Title="Antigravity"
+                                      Accent="#4E8FF7"
+                                      Margin="0,0,0,12"/>
             </StackPanel>
         </ScrollViewer>
 
@@ -86,19 +91,25 @@
                            FontSize="12"
                            Margin="0,0,0,6"/>
 
-                <StackPanel Orientation="Horizontal"
-                            Margin="0,0,0,12">
+                <WrapPanel Orientation="Horizontal"
+                           Margin="0,0,0,12">
                     <CheckBox x:Name="CodexCheck"
                               Content="Codex"
                               Foreground="White"
-                              Margin="0,0,20,0"
+                              Margin="0,0,18,0"
                               Click="ProviderCheck_Click"/>
 
                     <CheckBox x:Name="ClaudeCheck"
                               Content="Claude"
                               Foreground="White"
+                              Margin="0,0,18,0"
                               Click="ProviderCheck_Click"/>
-                </StackPanel>
+
+                    <CheckBox x:Name="AntigravityCheck"
+                              Content="Antigravity"
+                              Foreground="White"
+                              Click="ProviderCheck_Click"/>
+                </WrapPanel>
 
                 <Grid>
                     <Grid.ColumnDefinitions>

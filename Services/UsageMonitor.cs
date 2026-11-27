@@ -24,7 +24,8 @@ public sealed class UsageMonitor
         Providers = new IUsageProvider[]
         {
             new CodexUsageService(),
-            new ClaudeUsageService()
+            new ClaudeUsageService(),
+            new AntigravityUsageService()
         };
     }
 

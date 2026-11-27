@@ -79,6 +79,9 @@ public partial class MainWindow : Window
         RenderProvider(
             ClaudeCard, ClaudeCheck, ProviderIds.Claude, refreshing, onlyOne);
 
+        RenderProvider(
+            AntigravityCard, AntigravityCheck, ProviderIds.Antigravity, refreshing, onlyOne);
+
         RenderOverallStatus(refreshing);
 
         RefreshButton.IsEnabled = !refreshing;
@@ -218,6 +221,9 @@ public partial class MainWindow : Window
 
         if (_monitor.IsEnabled(ProviderIds.Claude))
             ClaudeCard.UpdateCountdowns();
+
+        if (_monitor.IsEnabled(ProviderIds.Antigravity))
+            AntigravityCard.UpdateCountdowns();
     }
 
     private void RenderProvider(
@@ -245,7 +251,9 @@ public partial class MainWindow : Window
 
         string providerId = ReferenceEquals(box, CodexCheck)
             ? ProviderIds.Codex
-            : ProviderIds.Claude;
+            : ReferenceEquals(box, ClaudeCheck)
+                ? ProviderIds.Claude
+                : ProviderIds.Antigravity;
 
         _monitor.SetEnabled(providerId, box.IsChecked == true);
 

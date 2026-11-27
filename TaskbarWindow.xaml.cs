@@ -28,9 +28,11 @@ public partial class TaskbarWindow : System.Windows.Window
     private Forms.ToolStripMenuItem? _visibilityItem;
     private Forms.ToolStripMenuItem? _trayCodexItem;
     private Forms.ToolStripMenuItem? _trayClaudeItem;
+    private Forms.ToolStripMenuItem? _trayAntigravityItem;
 
     private System.Windows.Controls.MenuItem? _menuCodexItem;
     private System.Windows.Controls.MenuItem? _menuClaudeItem;
+    private System.Windows.Controls.MenuItem? _menuAntigravityItem;
 
     private MainWindow? _detailsWindow;
     private SettingsWindow? _settingsWindow;
@@ -171,9 +173,23 @@ public partial class TaskbarWindow : System.Windows.Window
     private void OnMonitorChanged()
     {
         WidgetView.Render(_monitor);
+        SyncWidgetWidth();
         SyncProviderMenus();
         SyncRefreshInterval();
         CheckLowQuotaNotifications();
+    }
+
+    private void SyncWidgetWidth()
+    {
+        double desiredWidth = _monitor.Settings.EnabledCount >= 3
+            ? Widgets.TaskbarWidget.TwoColumnWidth
+            : Widgets.TaskbarWidget.SingleColumnWidth;
+
+        if (Math.Abs(Width - desiredWidth) >= 1)
+        {
+            Width = desiredWidth;
+            PositionWidget();
+        }
     }
 
     private void SyncRefreshInterval()
@@ -290,6 +306,7 @@ public partial class TaskbarWindow : System.Windows.Window
     {
         bool codex = _monitor.IsEnabled(ProviderIds.Codex);
         bool claude = _monitor.IsEnabled(ProviderIds.Claude);
+        bool antigravity = _monitor.IsEnabled(ProviderIds.Antigravity);
 
         // ตัวสุดท้ายที่เปิดอยู่ปิดไม่ได้ ต้องเหลืออย่างน้อย 1 ตัว
         bool onlyOne = _monitor.Settings.EnabledCount <= 1;
@@ -306,6 +323,12 @@ public partial class TaskbarWindow : System.Windows.Window
             _menuClaudeItem.IsEnabled = !(claude && onlyOne);
         }
 
+        if (_menuAntigravityItem != null)
+        {
+            _menuAntigravityItem.IsChecked = antigravity;
+            _menuAntigravityItem.IsEnabled = !(antigravity && onlyOne);
+        }
+
         if (_trayCodexItem != null)
         {
             _trayCodexItem.Checked = codex;
@@ -316,6 +339,12 @@ public partial class TaskbarWindow : System.Windows.Window
         {
             _trayClaudeItem.Checked = claude;
             _trayClaudeItem.Enabled = !(claude && onlyOne);
+        }
+
+        if (_trayAntigravityItem != null)
+        {
+            _trayAntigravityItem.Checked = antigravity;
+            _trayAntigravityItem.Enabled = !(antigravity && onlyOne);
         }
     }
 
@@ -463,6 +492,15 @@ public partial class TaskbarWindow : System.Windows.Window
         _menuClaudeItem.Click += (_, _) =>
             ToggleProvider(ProviderIds.Claude);
 
+        _menuAntigravityItem = new System.Windows.Controls.MenuItem
+        {
+            Header = "Show Antigravity",
+            IsCheckable = true
+        };
+
+        _menuAntigravityItem.Click += (_, _) =>
+            ToggleProvider(ProviderIds.Antigravity);
+
         var hide = new System.Windows.Controls.MenuItem
         {
             Header = "Hide Widget"
@@ -483,6 +521,7 @@ public partial class TaskbarWindow : System.Windows.Window
         menu.Items.Add(new Separator());
         menu.Items.Add(_menuCodexItem);
         menu.Items.Add(_menuClaudeItem);
+        menu.Items.Add(_menuAntigravityItem);
         menu.Items.Add(new Separator());
         menu.Items.Add(hide);
         menu.Items.Add(new Separator());
@@ -535,6 +574,13 @@ public partial class TaskbarWindow : System.Windows.Window
             Dispatcher.BeginInvoke(
                 new Action(() => ToggleProvider(ProviderIds.Claude)));
 
+        _trayAntigravityItem = new Forms.ToolStripMenuItem(
+            "Show Antigravity");
+
+        _trayAntigravityItem.Click += (_, _) =>
+            Dispatcher.BeginInvoke(
+                new Action(() => ToggleProvider(ProviderIds.Antigravity)));
+
         _visibilityItem = new Forms.ToolStripMenuItem(
             "Hide Widget");
 
@@ -555,6 +601,7 @@ public partial class TaskbarWindow : System.Windows.Window
             new Forms.ToolStripSeparator());
         _trayMenu.Items.Add(_trayCodexItem);
         _trayMenu.Items.Add(_trayClaudeItem);
+        _trayMenu.Items.Add(_trayAntigravityItem);
         _trayMenu.Items.Add(
             new Forms.ToolStripSeparator());
         _trayMenu.Items.Add(_visibilityItem);

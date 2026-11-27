@@ -20,7 +20,7 @@ The user writes in Thai. Reply in Thai unless asked otherwise.
 - `Services/UsageMonitor.cs` - single source of truth: settings, latest snapshot per provider,
   `Changed` event, `RefreshAsync()`. Widget, tray menus and details window all read from it.
   Call it from the UI thread only.
-- `Services/IUsageProvider.cs` - `IUsageProvider` + `ProviderIds` (`codex`, `claude`).
+- `Services/IUsageProvider.cs` - `IUsageProvider` + `ProviderIds` (`codex`, `claude`, `antigravity`).
 - `Services/CodexUsageService.cs` - runs `cmd /c codex app-server`, JSON over stdin/stdout,
   method `account/rateLimits/read`. Expects windows of 300 and 10080 minutes.
 - `Services/ClaudeUsageService.cs` - reads the OAuth token from `%USERPROFILE%\.claude\.credentials.json`
@@ -29,9 +29,17 @@ The user writes in Thai. Reply in Thai unless asked otherwise.
   (percent used) and `resets_at`. **Unofficial endpoint, may change.**
   It only reads the token. It must never refresh or write the file (could log the user out of
   Claude Code) and must never log or display the token.
+- `Services/AntigravityUsageService.cs` - runs `agy -p "/usage" --output-format json` (Antigravity CLI,
+  found via `$ANTIGRAVITY_CLI_PATH`, PATH, then `%LOCALAPPDATA%\Microsoft\WinGet\Linksgy.exe`) and reads
+  the **Gemini Models** group: buckets with `window` `5h` / `weekly`, `remaining_fraction` (0-1),
+  `reset_time` (ISO-8601; `1970-01-01` means unused -> null). The slash command runs locally:
+  tested with agy 1.5.18, `num_turns` 0 and `total_tokens` 0. If a response ever reports turns or
+  tokens, the service stops calling agy until restart so it never spends the user's quota.
+  The local `language_server` was tried first: Antigravity 2.34 passes its token on stdin, so every
+  call returned 401. Do not try to read that token.
 - `Services/AppSettings.cs` - `%LOCALAPPDATA%\CodexTaskbarMonitor\settings.json`
-  (`ShowCodex`, `ShowClaude`, `RefreshIntervalMinutes`, `WidgetOpacity`, `StartWithWindows`,
-  `NotifyBelowTenPercent`). At least one provider must stay enabled.
+  (`ShowCodex`, `ShowClaude`, `ShowAntigravity`, `RefreshIntervalMinutes`, `WidgetOpacity`,
+  `StartWithWindows`, `NotifyBelowTenPercent`). At least one provider must stay enabled.
 - `Services/StartupService.cs` - manages `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`
   (`CodexTaskbarMonitor`) for Start with Windows.
 - `Models/UsageData.cs` (remaining %, reset times may be null), `Models/ProviderSnapshot.cs`.
