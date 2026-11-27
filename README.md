@@ -6,7 +6,7 @@ Windows Taskbar widget (C# / WPF / .NET 10) สำหรับแสดงโค
 
 ## ความสามารถหลัก
 
-- **Taskbar Widget** — แสดงโควตาคงเหลือของ Codex และ Claude บน Taskbar พร้อมสีตามระดับคงเหลือ (`> 50%` เขียว, `21–50%` ทอง, `<= 20%` แดงส้ม)
+- **Taskbar Widget** — แสดงโควตาคงเหลือของ Codex, Claude และ Antigravity บน Taskbar พร้อมสีตามระดับคงเหลือ (`> 50%` เขียว, `21–50%` ทอง, `<= 20%` แดงส้ม)
 - **เลือกแสดง/ซ่อนได้ทีละตัว** — ซิงก์สถานะตรงกันทั้งเมนูคลิกขวาบน Widget, เมนู System Tray และหน้า Details (ต้องเปิดไว้อย่างน้อย 1 ตัว)
 - **หน้า Details** — แสดง ProgressBar, เวลารีเซ็ต (เวลาท้องถิ่น) พร้อมนับถอยหลังแบบเรียลไทม์, สถานะ `Connected / Partial / Offline / Refreshing`, ข้อความแจ้งเตือนเมื่อโควตาเหลือน้อย (`<= 20%`) หรือหมด (`0%`) และปรับขนาดหน้าต่างได้
 - **หน้า Settings** — ปรับความถี่การอัปเดต (`1 / 2 / 5 / 10 นาที`), ปรับความโปร่งใสของ Widget (`30%–100%`) แบบเห็นผลทันที, แจ้งเตือนผ่าน Windows Notification เมื่อโควตาต่ำกว่า `10%` และตั้งค่าเปิดอัตโนมัติพร้อม Windows
@@ -19,6 +19,7 @@ Windows Taskbar widget (C# / WPF / .NET 10) สำหรับแสดงโค
 - **OS:** Windows 10 / Windows 11 (64-bit)
 - **Claude:** ติดตั้ง Claude Code และล็อกอินด้วยบัญชี **Pro / Max** (อ่าน token จาก `%USERPROFILE%\.claude\.credentials.json` หรือ `$CLAUDE_CONFIG_DIR`)
 - **Codex (ไม่บังคับ):** ติดตั้ง `codex` CLI และล็อกอินด้วยบัญชีแผนที่มีโควตารอบ 5 ชั่วโมง / 7 วัน (Plus / Pro)
+- **Antigravity (ไม่บังคับ):** ติดตั้ง Antigravity CLI (`winget install --id Google.AntigravityCLI`) และล็อกอินไว้ก่อน
 
 ---
 
@@ -39,7 +40,7 @@ Windows Taskbar widget (C# / WPF / .NET 10) สำหรับแสดงโค
 | การกระทำ | ผลลัพธ์ |
 | :--- | :--- |
 | **คลิกซ้ายที่ Widget** | เปิดหน้าต่าง **Details** (หรือดึงกลับมาหากพับไว้) |
-| **คลิกขวาที่ Widget / ไอคอน Tray** | เปิดเมนู `Refresh Usage`, `Open Details`, `Settings`, `Show Codex`, `Show Claude`, `Hide/Show Widget`, `Exit` |
+| **คลิกขวาที่ Widget / ไอคอน Tray** | เปิดเมนู `Refresh Usage`, `Open Details`, `Settings`, `Show Codex`, `Show Claude`, `Show Antigravity`, `Hide/Show Widget`, `Exit` |
 | **ดับเบิลคลิกไอคอน Tray** | ซ่อน / แสดง Widget บน Taskbar |
 | **เอาเมาส์ชี้แถวที่ขึ้น `--%`** | ดูสาเหตุที่ดึงข้อมูลไม่ได้ผ่าน Tooltip |
 | **คลิก Windows Notification โควตา `< 10%`** | เปิดหน้าต่าง **Details** ทันที |

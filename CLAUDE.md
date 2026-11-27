@@ -1,7 +1,7 @@
 # Codex Taskbar Monitor
 
 Windows taskbar widget (C# / WPF / .NET 10, `net10.0-windows`) that shows remaining
-quota for **Codex** and **Claude** (5-hour and 7-day windows). The user can show or hide
+quota for **Codex**, **Claude**, and **Antigravity** (5-hour and 7-day windows). The user can show or hide
 each provider. Widget on the taskbar, system tray menu, and a details window.
 
 The user writes in Thai. Reply in Thai unless asked otherwise.
@@ -30,7 +30,7 @@ The user writes in Thai. Reply in Thai unless asked otherwise.
   It only reads the token. It must never refresh or write the file (could log the user out of
   Claude Code) and must never log or display the token.
 - `Services/AntigravityUsageService.cs` - runs `agy -p "/usage" --output-format json` (Antigravity CLI,
-  found via `$ANTIGRAVITY_CLI_PATH`, PATH, then `%LOCALAPPDATA%\Microsoft\WinGet\Linksgy.exe`) and reads
+  found via `$ANTIGRAVITY_CLI_PATH`, PATH, then `%LOCALAPPDATA%\Microsoft\WinGet\Links\agy.exe`) and reads
   the **Gemini Models** group: buckets with `window` `5h` / `weekly`, `remaining_fraction` (0-1),
   `reset_time` (ISO-8601; `1970-01-01` means unused -> null). The slash command runs locally:
   tested with agy 1.5.18, `num_turns` 0 and `total_tokens` 0. If a response ever reports turns or
@@ -44,8 +44,8 @@ The user writes in Thai. Reply in Thai unless asked otherwise.
   (`CodexTaskbarMonitor`) for Start with Windows.
 - `Models/UsageData.cs` (remaining %, reset times may be null), `Models/ProviderSnapshot.cs`.
 - UI: `TaskbarWindow` (widget window, tray icon with fallback, right-click menu, `< 10%`
-  balloon alerts), `Widgets/TaskbarWidget` (two `ProviderRow`s), `MainWindow` (resizable
-  details window, two `ProviderCard`s + countdown + status badges + low/empty alerts),
+  balloon alerts), `Widgets/TaskbarWidget` (three `ProviderRow`s; two columns when all 3 enabled),
+  `MainWindow` (resizable details window, three `ProviderCard`s + countdown + status badges + low/empty alerts),
   `SettingsWindow` (interval, live opacity, autostart, notify `< 10%`).
 
 ## Conventions and gotchas
