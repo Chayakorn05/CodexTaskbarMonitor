@@ -34,7 +34,10 @@ public partial class ProviderCard : System.Windows.Controls.UserControl
     private static readonly System.Windows.Media.SolidColorBrush MutedFg = CreateBrush(0x9C, 0xA3, 0xAF);
     private static readonly System.Windows.Media.SolidColorBrush CountdownFg = CreateBrush(0xD1, 0xD5, 0xDB);
 
+    private const double StaleOpacity = 0.5;
+
     private UsageData? _currentData;
+    private LastUsage? _staleUsage;
 
     public ProviderCard()
     {
@@ -55,6 +58,9 @@ public partial class ProviderCard : System.Windows.Controls.UserControl
     {
         ErrorBox.Visibility = System.Windows.Visibility.Collapsed;
         QuotaAlertBox.Visibility = System.Windows.Visibility.Collapsed;
+
+        _staleUsage = null;
+        SetValuesOpacity(1, 1);
 
         if (snapshot?.Data is { } data)
         {
@@ -94,6 +100,12 @@ public partial class ProviderCard : System.Windows.Controls.UserControl
             UpdatedText.Text = $"{snapshot.UpdatedAt:HH:mm:ss}";
             UpdatedText.Visibility = System.Windows.Visibility.Visible;
 
+            _staleUsage = snapshot.LastKnown;
+
+            if (ShowStaleUsage() && _staleUsage is { } stale)
+                ErrorText.Text =
+                    $"{error}{Environment.NewLine}ตัวเลขสีจางเป็นข้อมูลเดิมเมื่อ {stale.AtText}";
+
             if (refreshing)
                 SetStatus("Refreshing", RefreshingBg, RefreshingDot, RefreshingFg);
             else
@@ -114,11 +126,53 @@ public partial class ProviderCard : System.Windows.Controls.UserControl
     public void UpdateCountdowns()
     {
         if (_currentData is not { } data)
+        {
+            ShowStaleUsage();
             return;
+        }
 
         UpdateCountdownText(FiveHourCountdown, data.FiveHourReset);
         UpdateCountdownText(WeeklyCountdown, data.WeeklyReset);
         UpdateQuotaAlert(data);
+    }
+
+    /// <summary>แสดงตัวเลขเดิมแบบสีจาง คืน false ถ้าไม่มีรอบไหนใช้ได้แล้ว</summary>
+    private bool ShowStaleUsage()
+    {
+        if (_staleUsage is not { } stale)
+            return false;
+
+        var now = DateTimeOffset.Now;
+        int? fiveHour = stale.FiveHourRemaining(now);
+        int? weekly = stale.WeeklyRemaining(now);
+
+        if (fiveHour is { } five)
+            ShowWindow(
+                FiveHourText, FiveHourBar, FiveHourReset, FiveHourCountdown,
+                five, stale.Data.FiveHourReset);
+        else
+            ClearWindow(FiveHourText, FiveHourBar, FiveHourReset, FiveHourCountdown);
+
+        if (weekly is { } week)
+            ShowWindow(
+                WeeklyText, WeeklyBar, WeeklyReset, WeeklyCountdown,
+                week, stale.Data.WeeklyReset);
+        else
+            ClearWindow(WeeklyText, WeeklyBar, WeeklyReset, WeeklyCountdown);
+
+        SetValuesOpacity(
+            fiveHour != null ? StaleOpacity : 1,
+            weekly != null ? StaleOpacity : 1);
+
+        return (fiveHour ?? weekly) != null;
+    }
+
+    private void SetValuesOpacity(double fiveHour, double weekly)
+    {
+        FiveHourText.Opacity = fiveHour;
+        FiveHourBar.Opacity = fiveHour;
+        WeeklyText.Opacity = weekly;
+        WeeklyBar.Opacity = weekly;
     }
 
     private void SetStatus(

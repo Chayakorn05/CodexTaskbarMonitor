@@ -83,7 +83,7 @@ public partial class TaskbarWidget : System.Windows.Controls.UserControl
         if (snapshot?.Data is { } data)
             row.UpdateUsage(data);
         else if (snapshot != null)
-            row.ShowUnavailable(snapshot.Error);
+            row.ShowUnavailable(snapshot.Error, snapshot.LastKnown);
         // ยังไม่มี snapshot = รอบแรกยังไม่เสร็จ คงค่า --% ไว้
     }
 }

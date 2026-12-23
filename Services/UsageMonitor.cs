@@ -14,6 +14,7 @@ namespace CodexTaskbarMonitor.Services;
 public sealed class UsageMonitor
 {
     private readonly Dictionary<string, ProviderSnapshot> _snapshots = new();
+    private readonly Dictionary<string, LastUsage> _lastUsages = LastUsageStore.Load();
     private bool _refreshQueued;
 
     public UsageMonitor()
@@ -157,11 +158,18 @@ public sealed class UsageMonitor
             var data = await provider.GetUsageAsync();
             _snapshots[provider.Id] =
                 new ProviderSnapshot(data, null, DateTime.Now);
+
+            _lastUsages[provider.Id] = new LastUsage(data, DateTimeOffset.Now);
+            LastUsageStore.Save(_lastUsages);
         }
         catch (Exception ex)
         {
             _snapshots[provider.Id] =
-                new ProviderSnapshot(null, ex.Message, DateTime.Now);
+                new ProviderSnapshot(
+                    null,
+                    ex.Message,
+                    DateTime.Now,
+                    _lastUsages.GetValueOrDefault(provider.Id));
         }
     }
 }

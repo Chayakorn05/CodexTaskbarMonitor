@@ -51,6 +51,10 @@ The user writes in Thai. Reply in Thai unless asked otherwise.
   they show up when read back from that shell but never reach the real registry (found 2026-12-11).
   Change startup settings through the app, or verify from a process started outside the sandbox.
 - `Models/UsageData.cs` (remaining %, reset times may be null), `Models/ProviderSnapshot.cs`.
+- `Models/LastUsage.cs` + `Services/LastUsageStore.cs` - last successful numbers per provider, saved to
+  `%LOCALAPPDATA%\CodexTaskbarMonitor\last-usage.json` (percentages and times only). On a failed fetch
+  `ProviderSnapshot.Data` stays null and `LastKnown` carries them, shown dimmed with their time. A window
+  whose reset time has passed shows `--%`. Never use `LastKnown` for alerts or the Connected status.
 - UI: `TaskbarWindow` (widget window, tray icon with fallback, right-click menu, `< 10%`
   balloon alerts), `Widgets/TaskbarWidget` (three `ProviderRow`s; two columns when all 3 enabled),
   `MainWindow` (resizable details window, three `ProviderCard`s + countdown + status badges + low/empty alerts),
@@ -89,7 +93,7 @@ persist after restart, hovering a `--%` row shows the reason.
   Codex free-plan Thai error message).
 - **Phase 9 - settings.** Done and verified. Refresh interval (1/2/5/10 min), live widget opacity
   (applied to inner `ContentPanel` to preserve `#01000000` hitbox), start with Windows
-  (`HKCU\...\Run`), notify below 10% (deduplicated balloon tip).
+  (Startup folder shortcut), notify below 10% (deduplicated balloon tip).
 - **Phase 10 - release.** Done. Icon fallback (`Assets` -> embedded exe icon -> `SystemIcons`),
   v1.0.0 metadata, `README.md` (install, use, uninstall), `publish/` v1.0.0 exe, and GitHub backup.
 
