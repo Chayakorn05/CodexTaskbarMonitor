@@ -139,6 +139,10 @@ public class AntigravityUsageService : IUsageProvider
                  })
             startInfo.ArgumentList.Add(arg);
 
+        // ปิดการเช็กอัปเดตเฉพาะตอนที่ widget เรียก: agy จะเปิดโปรแกรมอัปเดตแยกพร้อมหน้าต่าง
+        // console ของตัวเองทุก 15 นาที ทำให้มีหน้าต่าง Terminal แว็บขึ้นมา (ต้องเป็นค่า "true", "1" ใช้ไม่ได้)
+        startInfo.Environment["AGY_CLI_DISABLE_AUTO_UPDATE"] = "true";
+
         using var process = new Process { StartInfo = startInfo };
         using var timeout = new CancellationTokenSource(Timeout);
 

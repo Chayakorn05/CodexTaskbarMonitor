@@ -236,7 +236,15 @@ public class ClaudeUsageService : IUsageProvider
 
     private const string AutoRefreshFailedMessage =
         "รีเฟรช Claude token อัตโนมัติไม่สำเร็จ — ลองรัน claude -p \"hi\" ใน Terminal แยก " +
-        "หรือ login Claude Code ใหม่แล้วกด Refresh";
+        "ถ้ายังไม่ได้ ให้รัน claude แล้วพิมพ์ /login จากนั้นกด Refresh";
+
+    private const string LoginExpiredMessage =
+        "login ของ Claude Code หมดอายุ — เปิด Terminal รัน claude แล้วพิมพ์ /login " +
+        "จากนั้นกด Refresh";
+
+    private const string NotLoggedInMessage =
+        "ยังไม่ได้ login Claude Code — เปิด Terminal รัน claude แล้วพิมพ์ /login " +
+        "ด้วยบัญชี Pro/Max จากนั้นกด Refresh";
 
     private sealed class TokenExpiredException : Exception { }
 
@@ -306,9 +314,16 @@ public class ClaudeUsageService : IUsageProvider
         if (!document.RootElement.TryGetProperty("claudeAiOauth", out var oauth)
             || !oauth.TryGetProperty("accessToken", out var tokenElement)
             || string.IsNullOrWhiteSpace(tokenElement.GetString()))
-            throw new Exception(
-                "ไฟล์ login ของ Claude Code ไม่มี OAuth token — " +
-                "ลอง login ใหม่ด้วยบัญชี Pro/Max");
+        {
+            // Claude Code ล้าง token เองเมื่อ login หมดอายุ และบันทึกเหตุผลไว้ใน loginEnded
+            // (เช่น "time_limit") กรณีนี้ต่ออายุอัตโนมัติไม่ได้ ต้อง login ใหม่ผ่านเบราว์เซอร์
+            bool loginEnded = oauth.ValueKind == JsonValueKind.Object
+                && oauth.TryGetProperty("loginEnded", out var ended)
+                && ended.ValueKind == JsonValueKind.String
+                && !string.IsNullOrWhiteSpace(ended.GetString());
+
+            throw new Exception(loginEnded ? LoginExpiredMessage : NotLoggedInMessage);
+        }
 
         if (oauth.TryGetProperty("expiresAt", out var expires)
             && expires.ValueKind == JsonValueKind.Number

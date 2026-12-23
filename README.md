@@ -79,7 +79,7 @@ Windows Taskbar widget (C# / WPF / .NET 10) สำหรับแสดงโค
 ## การถอนการติดตั้ง (Uninstall)
 
 1. **ปิดการเปิดพร้อม Windows:** คลิกขวาที่ไอคอน System Tray → **Settings** → เอาติ๊ก **เปิดโปรแกรมอัตโนมัติพร้อม Windows** ออก
-   *(หรือลบค่า `CodexTaskbarMonitor` ใน Registry ที่ `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`)*
+   *(หรือลบ shortcut `Codex Taskbar Monitor.lnk` ในโฟลเดอร์ Startup: กด Win+R พิมพ์ `shell:startup` แล้ว Enter)*
 2. **ปิดโปรแกรม:** คลิกขวาที่ไอคอน System Tray → **Exit**
 3. **ลบไฟล์โปรแกรม:** ลบโฟลเดอร์ที่คัดลอก `CodexTaskbarMonitor.exe` ไปวางไว้ (เช่น `%LOCALAPPDATA%\Programs\CodexTaskbarMonitor\`)
 4. **ลบไฟล์ตั้งค่า (ถ้าต้องการล้างข้อมูลทั้งหมด):** ลบโฟลเดอร์:

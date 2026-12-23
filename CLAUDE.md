@@ -38,11 +38,18 @@ The user writes in Thai. Reply in Thai unless asked otherwise.
   tokens, the service stops calling agy until restart so it never spends the user's quota.
   The local `language_server` was tried first: Antigravity 2.34 passes its token on stdin, so every
   call returned 401. Do not try to read that token.
+  It sets `AGY_CLI_DISABLE_AUTO_UPDATE=true` for its own agy call: otherwise agy spawns a background
+  updater with its own console every 15+ minutes, which flashes a Windows Terminal window
+  (found 2026-11-29; the value `1` is ignored, only `true` works).
 - `Services/AppSettings.cs` - `%LOCALAPPDATA%\CodexTaskbarMonitor\settings.json`
   (`ShowCodex`, `ShowClaude`, `ShowAntigravity`, `RefreshIntervalMinutes`, `WidgetOpacity`,
   `StartWithWindows`, `NotifyBelowTenPercent`). At least one provider must stay enabled.
-- `Services/StartupService.cs` - manages `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`
-  (`CodexTaskbarMonitor`) for Start with Windows.
+- `Services/StartupService.cs` - Start with Windows via a shortcut `Codex Taskbar Monitor.lnk` in the
+  user's Startup folder (respects a Task Manager "disabled" flag). Each change also deletes the old
+  `HKCU\...\Run\CodexTaskbarMonitor` value written by earlier versions.
+  **Gotcha for Claude sessions:** registry writes from Claude Code's sandboxed shell are virtualized:
+  they show up when read back from that shell but never reach the real registry (found 2026-12-11).
+  Change startup settings through the app, or verify from a process started outside the sandbox.
 - `Models/UsageData.cs` (remaining %, reset times may be null), `Models/ProviderSnapshot.cs`.
 - UI: `TaskbarWindow` (widget window, tray icon with fallback, right-click menu, `< 10%`
   balloon alerts), `Widgets/TaskbarWidget` (three `ProviderRow`s; two columns when all 3 enabled),
